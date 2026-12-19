@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>SENCO · App vật tư (demo)</title>
+<meta name="claude:search" content="Bản demo web app quản lý vật tư cho nhà thầu EPC ngành nước: dự toán và sổ luỹ kế theo gói thầu, đề nghị vật tư có cảnh báo vượt dự toán, báo giá và duyệt giá, đơn hàng, kho công trường, quyết toán thầu phụ, máy móc, đối chiếu ba bên và xuất file MISA. Có mô phỏng duyệt qua Base Request và đổi vai trò để xem phân quyền. Dữ liệu là dữ liệu minh hoạ.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="logo-t.png" alt="SENCO" class="logo"><div><b>Vật tư</b><span>Bản demo</span></div></div>
+    <nav class="nav" id="nav" aria-label="Phân hệ"></nav>
+    <div class="sfoot">Dữ liệu minh hoạ, lưu trên trình duyệt này.<br><a href="#quan-tri/he-thong">Làm lại từ đầu</a></div>
+  </aside>
+  <div class="mainwrap">
+    <header class="topbar">
+      <button class="icon-btn menu" data-act="menu" aria-label="Mở menu">☰</button>
+      <div class="rolebox">
+        <label for="roleSel">Đang xem với vai trò</label>
+        <select id="roleSel"></select>
+        <span id="roleScope" class="scope"></span>
+      </div>
+      <div class="tright">
+        <button class="qsbtn" data-act="qs-open" aria-label="Tìm nhanh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14 M21 21l-5-5"/></svg><span>Tìm nhanh</span><kbd>Ctrl K</kbd></button>
+        <span id="failFlag" class="bd bd-red" hidden>Base đang lỗi (giả lập)</span>
+        <a href="#base" class="basebtn" title="Phiếu chờ bạn duyệt trên Base">Base Request <em id="baseBadge" hidden></em></a>
+        <button class="btn sm green" data-act="open-drawer">Kịch bản demo</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<div id="modal" class="modal" hidden></div>
+<div id="drawer" class="drawer" hidden><div class="dpanel" role="dialog" aria-label="Kịch bản demo"><div class="mhead"><h3>Kịch bản demo 7 bước</h3><button class="icon-btn" data-act="close-drawer" aria-label="Đóng">✕</button></div><p class="mut pad0">Mỗi bước tự chuyển sang đúng vai trò và mở đúng màn hình.</p><div class="dbody"></div></div></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views1.js"></script>
+<script src="js/views2.js"></script>
+<script src="js/views3.js"></script>
+<script src="js/views4.js"></script>
+<script src="js/views5.js"></script>
+<script src="js/ux.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
